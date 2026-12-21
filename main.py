@@ -1,6 +1,5 @@
-# A short inspired-by perfume recipe using only the public notes.
-# Grams first, beginner steps second, safety always.
-# The judge reads /output/entry.txt, so write the recipe there too.
+# Kitchen perfumery recipe, beginner friendly, public notes only.
+# Judge reads /output/entry.txt.
 recipe = (
     "Good Girl-inspired, 30g total: almond 2g, coffee 3g, tuberose 4g, "
     "jasmine sambac 4g, tonka bean 3g, cacao 2g, vanilla 3g, "
@@ -16,8 +15,8 @@ recipe = (
 if __name__ == "__main__":
     import os
 
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(recipe)
+    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(recipe)
     print(recipe)
